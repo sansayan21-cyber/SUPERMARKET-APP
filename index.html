@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supermarket App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>KING🫅SUPER MARKET</h1>
+  <div class="header-actions">
+    <button onclick="toggleDark()">🌙</button>
+    <button onclick="toggleCart()">🛒 Cart (<span id="cart-count">0</span>)</button>
+  </div>
+</header>
+
+<main class="products">
+  <div class="card">
+    <img src="photos/rice.jpg" alt="Rice">
+    <h3>Rice</h3>
+    <p class="price">₹200</p>
+    <button onclick="addToCart('Rice',200)">Add to Cart</button>
+  </div>
+
+  <div class="card">
+    <img src="photos/oil.png" alt="Oil">
+    <h3>Cooking Oil</h3>
+    <p class="price">₹150</p>
+    <button onclick="addToCart('Oil',150)">Add to Cart</button>
+  </div>
+
+  <div class="card">
+    <img src="photos/chips.avif" alt="Chips">
+    <h3>Chips</h3>
+    <p class="price">₹50</p>
+    <button onclick="addToCart('Chips',50)">Add to Cart</button>
+  </div>
+
+  <div class="card">
+    <img src="photos/biscuits.webp" alt="Biscuits">
+    <h3>Biscuits</h3>
+    <p class="price">₹80</p>
+    <button onclick="addToCart('Biscuits',80)">Add to Cart</button>
+  </div>
+</main>
+
+<!-- CART -->
+<div id="cart" class="cart">
+  <h2>Your Cart</h2>
+  <div id="cart-items"></div>
+  <p class="total">Total: ₹<span id="total">0</span></p>
+  <button class="checkout-btn" onclick="openCheckout()">Checkout</button>
+  <button class="close" onclick="toggleCart()">Close</button>
+</div>
+
+<!-- CHECKOUT -->
+<div id="checkout" class="checkout">
+  <h2>Checkout</h2>
+  <form onsubmit="placeOrder(event)">
+    <input type="text" placeholder="Full Name" required>
+    <input type="text" placeholder="Address" required>
+    <input type="tel" placeholder="Phone Number" required>
+    <button type="submit">Place Order</button>
+    <button type="button" class="close" onclick="closeCheckout()">Cancel</button>
+  </form>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
